@@ -258,7 +258,7 @@ class Block:
         self.black = (0, 0, 0)
         self.box_size = 40
         self.xnum_box = 10 #Number of squares horizontally (used to calculate movement limits)
-        self.ynum_box = 40 #Number of squares vertically (used to calculate movement limits)
+        self.ynum_box = 20 #Number of squares vertically (used to calculate movement limits)
 
 
     def add_connections(self, rand):
