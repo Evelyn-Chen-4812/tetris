@@ -97,7 +97,7 @@ class Tetris:
                 color = self.white
                 if self.game_board[y][x]:
                     color = self.black
-                draw_block(self.window, color, (x, y))
+                draw_block(self.window, self.box_size, color, (x, y))
 
         #If we have a moving block, it draws the block as well.
         if not (self.current_block == False):
