@@ -6,8 +6,14 @@ from pygame.locals import *
 
 
 import sys, platform
+
 if sys.platform == "emscripten":
-    platform.window.canvas.style.imageRendering = "pixelated"
+    screen = pygame.display.set_mode((800, 600))
+    #platform.window.canvas.style.imageRendering = "pixelated"
+else:
+    screen = pygame.display.set_mode((800, 600), pygame.SCALED)
+    
+
 
 
 
@@ -74,7 +80,7 @@ class Tetris:
             pygame.draw.line(self.window, self.black, (0, ((y + 1) * self.box_size)),
                              (self.width, (y + 1) * self.box_size), 1)
 
-        #Draws pause or game over label in center of screen
+        #Draws pause label in center of screen
         if self.paused or self.gameover:
             pause_size = self.box_size * 4
             dist = (self.width - pause_size) / 2
@@ -204,7 +210,7 @@ class Tetris:
         :return: None
         """
         contains_black = False
-        for square in self.game_board[self.ynum_box - 1]:
+        for square in self.game_board[0]:
             contains_black = contains_black or square
         if contains_black:
             self.gameover = True
