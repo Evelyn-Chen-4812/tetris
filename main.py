@@ -7,12 +7,6 @@ from pygame.locals import *
 
 import sys, platform
 
-if sys.platform == "emscripten":
-    screen = pygame.display.set_mode((800, 600))
-    #platform.window.canvas.style.imageRendering = "pixelated"
-else:
-    screen = pygame.display.set_mode((800, 600), pygame.SCALED)
-    
 
 
 
@@ -59,7 +53,7 @@ class Tetris:
             self.game_board.append([False] * self.xnum_box)
         #Sets up game board with the required number of boxes.
 
-        self.window = pygame.display.set_mode((self.width, self.height))
+        self.window = pygame.display.set_mode((self.width, self.height), pygame.SCALED)
         pygame.display.set_caption('Tetris')
         #Creates the window of the game.
 
