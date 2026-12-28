@@ -53,7 +53,7 @@ class Tetris:
             self.game_board.append([False] * self.xnum_box)
         #Sets up game board with the required number of boxes.
 
-        self.window = pygame.display.set_mode((self.width, self.height), pygame.SCALED)
+        self.window = pygame.display.set_mode((self.width, self.height), pygame.FULLSCREEN | pygame.SCALED )
         pygame.display.set_caption('Tetris')
         #Creates the window of the game.
 
