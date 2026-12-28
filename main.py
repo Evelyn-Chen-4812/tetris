@@ -35,6 +35,7 @@ class Tetris:
         self.since_moving = 0 #Ticks since moving
         self.paused = False #Represents if the game is paused
         self.testing = False #Represents if the game is in testing mode.
+        self.gameover = False #Represents if the game is over.
 
         #Defines constants
         self.black = (0, 0, 0)
@@ -73,14 +74,19 @@ class Tetris:
             pygame.draw.line(self.window, self.black, (0, ((y + 1) * self.box_size)),
                              (self.width, (y + 1) * self.box_size), 1)
 
-        #Draws pause label in center of screen
-        if self.paused:
+        #Draws pause or game over label in center of screen
+        if self.paused or self.gameover:
             pause_size = self.box_size * 4
             dist = (self.width - pause_size) / 2
             pygame.draw.rect(self.window, self.grey, (dist, dist, pause_size, pause_size))
             font = pygame.font.SysFont(None, 24)
-            img = font.render('paused', True, self.black)
-            self.window.blit(img, (dist + pause_size/3, dist + pause_size / 2))
+            if self.paused:
+                img = font.render('Paused', True, self.black)
+                self.window.blit(img, (dist + pause_size / 3, dist + pause_size / 2))
+            else:
+                img = font.render('Game over', True, self.black)
+                self.window.blit(img, (dist + (pause_size / 4), dist + pause_size / 2))
+
 
         #Updates display
         pygame.display.update()
@@ -108,7 +114,7 @@ class Tetris:
         Checks if the block can move (if the game is not paused and there is a current block).
         :return: Boolean representing if the block can move.
         """
-        return (not self.paused) and (not self.current_block == False)
+        return (not self.paused) and (not self.current_block == False) and (not self.gameover)
 
 
     def on_mouse_click(self, pos):
@@ -189,16 +195,27 @@ class Tetris:
             #current_block.move_down returns false if the block was unable to move down.
             #In that situation, the if statement is true, and we reset the current block.
             self.current_block.add_to_board(self.game_board)
+            self.check_game_over()
             self.clear_row()
             self.current_block = False
-
+    def check_game_over(self):
+        """
+        Checks if the game is over
+        :return: None
+        """
+        contains_black = False
+        for square in self.game_board[self.ynum_box - 1]:
+            contains_black = contains_black or square
+        if contains_black:
+            self.gameover = True
     def all_down(self):
         """
         Moves the current block downwards until it hits something and combines into the board.
         :return: None
         """
-        while not (self.current_block == False):
-            self.move_down()
+        if(self.can_move()):
+            while not (self.current_block == False):
+                self.move_down()
 
     def flip_pause(self):
         """
@@ -222,6 +239,7 @@ class Tetris:
         for a in range(self.ynum_box):
             self.game_board.append([False] * self.xnum_box)
         self.current_block = False
+        self.gameover = False
 
 def draw_block(wind, box_size, color, pos):
     """
